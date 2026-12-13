@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemüsehütte in Heine – Räucherfisch Vorbestellung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            oak: '#F2EAE0',
+            pine: '#1E4D2B',
+            pineDark: '#14361E',
+            festiveRed: '#9E2A2B',
+            festiveRedDark: '#7C1F20',
+            goldAccent: '#C59B27',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtile Holzmaserung & sanftes Scrollen */
+    body {
+      background-color: #FAF6F0;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(30, 77, 43, 0.04) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(158, 42, 43, 0.04) 0px, transparent 50%);
+      scroll-behavior: smooth;
+    }
+    .wood-card {
+      box-shadow: 0 4px 20px -2px rgba(45, 35, 25, 0.06), 0 1px 3px 0 rgba(45, 35, 25, 0.04);
+    }
+  </style>
+</head>
+<body class="text-stone-800 font-sans antialiased pb-28 md:pb-12">
+
+  <!-- Toast / Status-Meldung (statt alert) -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center justify-between gap-3 transition-all">
+    <span id="toastMessage">Nachricht kopiert!</span>
+    <button onclick="hideToast()" class="text-stone-400 hover:text-white text-xs uppercase tracking-wider font-semibold">OK</button>
+  </div>
+
+  <!-- Kopfbereich im Landhaus-Stil -->
+  <header class="relative overflow-hidden border-b border-stone-200/80 bg-gradient-to-b from-[#F5EFE6] to-[#FAF6F0]">
+    <!-- Dekorative Tannenzweige oben links & rechts -->
+    <div class="pointer-events-none select-none absolute -top-2 -left-3 opacity-85">
+      <svg width="110" height="90" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 5C35 20 65 40 95 75" stroke="#2D5A3C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 14L10 32M32 22L20 42M46 31L33 52M60 42L47 62M75 55L62 72" stroke="#3A6B4A" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M24 12L42 8M38 21L56 16M52 32L70 27M66 44L84 40" stroke="#23472E" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="30" cy="26" r="5" fill="#9E2A2B"/>
+        <circle cx="40" cy="32" r="4.5" fill="#B83233"/>
+        <circle cx="34" cy="38" r="4" fill="#9E2A2B"/>
+      </svg>
+    </div>
+    <div class="pointer-events-none select-none absolute -top-2 -right-3 opacity-85 scale-x-[-1]">
+      <svg width="110" height="90" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 5C35 20 65 40 95 75" stroke="#2D5A3C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 14L10 32M32 22L20 42M46 31L33 52M60 42L47 62M75 55L62 72" stroke="#3A6B4A" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M24 12L42 8M38 21L56 16M52 32L70 27M66 44L84 40" stroke="#23472E" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="30" cy="26" r="5" fill="#9E2A2B"/>
+        <circle cx="40" cy="32" r="4.5" fill="#B83233"/>
+      </svg>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 pt-7 pb-6 text-center relative z-10">
+      <!-- Hütte Icon -->
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/90 border border-stone-200 shadow-sm mb-2">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 19L20 7L34 19" stroke="#5C3D28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 18V33H31V18" fill="#D9B38C" stroke="#5C3D28" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="17" y="23" width="6" height="10" rx="1" fill="#7C4D2B"/>
+          <rect x="11.5" y="21" width="4" height="4" rx="0.8" fill="#FDE68A" stroke="#5C3D28" stroke-width="1.2"/>
+          <rect x="24.5" y="21" width="4" height="4" rx="0.8" fill="#FDE68A" stroke="#5C3D28" stroke-width="1.2"/>
+          <path d="M27 8V13" stroke="#5C3D28" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-stone-600">Gemüsehütte in Heine</p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-extrabold text-pine tracking-tight mt-1">
+        Räucherfisch
+      </h1>
+
+      <div class="mt-3 inline-flex flex-wrap items-center justify-center gap-2 bg-white/90 border border-stone-200/90 px-4 py-2 rounded-full shadow-sm text-xs sm:text-sm font-medium text-stone-700">
+        <span class="inline-flex items-center gap-1.5 text-pine font-semibold">
+          <span class="w-2 h-2 rounded-full bg-pine"></span>
+          Frisch geräuchert am 20.12.26
+        </span>
+        <span class="text-stone-300">|</span>
+        <span class="text-festiveRed font-semibold">Vorbestellung bis Mo., 14.12.</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hauptbereich -->
+  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- Schnell-Navigation für Mobilgeräte -->
+    <nav aria-label="Kategorien" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+      <a href="#kat-einzelfische" class="shrink-0 px-4 py-2 rounded-full bg-white border border-stone-200 text-sm font-semibold text-pine hover:bg-pine hover:text-white transition">
+        🐟 Einzelfische
+      </a>
+      <a href="#kat-weihnachtstueten" class="shrink-0 px-4 py-2 rounded-full bg-white border border-stone-200 text-sm font-semibold text-festiveRed hover:bg-festiveRed hover:text-white transition">
+        🎁 Weihnachtstüten
+      </a>
+      <a href="#kat-highprotein" class="shrink-0 px-4 py-2 rounded-full bg-pine text-white text-sm font-semibold shadow-sm hover:bg-pineDark transition">
+        💪 High Protein &amp; Angebote
+      </a>
+      <a href="#bestellformular" class="shrink-0 px-4 py-2 rounded-full bg-festiveRed text-white text-sm font-semibold shadow-sm hover:bg-festiveRedDark transition">
+        🛒 Zur Kasse (<span id="navCartCount">0</span>)
+      </a>
+    </nav>
+
+    <!-- 3-Spalten-Grid wie im Flyer -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+      <!-- SPALTE 1: EINZELFISCHE -->
+      <section id="kat-einzelfische" class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 wood-card">
+        <div class="text-center border-b border-stone-100 pb-4 mb-4">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-emerald-50 text-pine mb-1.5">
+            <!-- Fisch Icon -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 12s4-6 10-6 8 6 8 6-2 6-8 6-10-6-10-6Z"/>
+              <path d="M20 12l3-3v6l-3-3Z"/>
+              <circle cx="7" cy="11" r="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <h2 class="text-xl font-bold text-pine">Einzelfische</h2>
+          <p class="text-xs text-stone-500 mt-0.5">Frisch aus dem Rauch · Stück oder 100 g</p>
+        </div>
+
+        <div id="einzelfische-list" class="space-y-3">
+          <!-- Wird per JS gerendert -->
+        </div>
+      </section>
+
+      <!-- SPALTE 2: WEIHNACHTSTÜTEN -->
+      <section id="kat-weihnachtstueten" class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 wood-card">
+        <div class="text-center border-b border-stone-100 pb-4 mb-4">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-red-50 text-festiveRed mb-1.5">
+            <!-- Schleife / Geschenk Icon -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="8" width="18" height="4" rx="1"/>
+              <path d="M12 8v13"/>
+              <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+              <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+            </svg>
+          </div>
+          <h2 class="text-xl font-bold text-festiveRed">Weihnachtstüten</h2>
+          <p class="text-xs text-stone-500 mt-0.5">Fertig gepackt inkl. kleiner Überraschung</p>
+        </div>
+
+        <div id="weihnachtstueten-list" class="space-y-4">
+          <!-- Wird per JS gerendert -->
+        </div>
+      </section>
+
+      <!-- SPALTE 3: HIGH PROTEIN · FISCHE & ANGEBOTE (Dunkelgrün wie im Flyer) -->
+      <section id="kat-highprotein" class="bg-pine text-white rounded-3xl p-5 sm:p-6 shadow-lg relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/5 pointer-events-none"></div>
+        <div class="text-center border-b border-white/15 pb-4 mb-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-[11px] font-bold uppercase tracking-wider mb-2">
+            Fitness &amp; Bewusst genießen
+          </span>
+          <h2 class="text-xl font-extrabold tracking-tight text-white">
+            HIGH PROTEIN ·<br/>FISCHE &amp; ANGEBOTE
+          </h2>
+          <p class="text-xs text-emerald-100/85 mt-1">100 % natürliches Eiweiß &amp; Omega-3</p>
+        </div>
+
+        <div id="highprotein-list" class="space-y-3.5">
+          <!-- Wird per JS gerendert -->
+        </div>
+
+        <!-- Dekorative Räucherfisch-Grafik unten rechts -->
+        <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-emerald-100/90">
+          <span>Ohne künstliche Zusätze</span>
+          <span class="font-semibold text-amber-300">★ Top-Empfehlung</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- BESTELLÜBERSICHT & WHATSAPP-CHECKOUT -->
+    <section id="bestellformular" class="bg-white rounded-3xl border-2 border-pine/20 p-5 sm:p-8 wood-card">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-stone-900">Deine Vorbestellung</h2>
+          <p class="text-sm text-stone-500">Prüfe deine Auswahl und sende sie mit einem Klick per WhatsApp ab.</p>
+        </div>
+        <button type="button" onclick="clearCart()" id="clearCartBtn" class="hidden self-start sm:self-auto text-xs font-semibold text-festiveRed hover:underline px-3 py-1.5 rounded-xl bg-red-50">
+          Warenkorb leeren
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Linke Seite: Warenkorb-Liste (7 Spalten) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="cartItemsContainer" class="space-y-2.5">
+            <!-- Dynamische Warenkorb-Einträge -->
+          </div>
+
+          <!-- Leerer Zustand -->
+          <div id="emptyCartState" class="text-center py-10 px-4 rounded-2xl bg-cream border border-dashed border-stone-300">
+            <p class="text-stone-600 font-medium">Dein Warenkorb ist noch leer.</p>
+            <p class="text-xs text-stone-500 mt-1">Wähle oben deine gewünschten Räucherfische, Weihnachtstüten oder High-Protein-Angebote aus.</p>
+          </div>
+
+          <!-- Gesamtsumme Box -->
+          <div id="cartSummaryBox" class="hidden rounded-2xl bg-cream border border-stone-200 p-4 sm:p-5">
+            <div class="flex items-center justify-between text-sm text-stone-600 mb-1">
+              <span>Abholdatum:</span>
+              <span class="font-semibold text-pine">Sonntag, 20.12.2026 (Gemüsehütte in Heine)</span>
+            </div>
+            <div class="flex items-center justify-between text-lg sm:text-xl font-extrabold text-stone-900 pt-2 border-t border-stone-200/80 mt-2">
+              <span>Gesamtsumme:</span>
+              <span id="cartTotalDisplay" class="text-festiveRed">0,00 €</span>
+            </div>
+          </div>
+
+          <!-- Live-Vorschau der WhatsApp-Nachricht -->
+          <div id="previewWrapper" class="hidden">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Vorschau der WhatsApp-Nachricht</span>
+              <button type="button" onclick="copyMessageToClipboard()" class="text-xs font-semibold text-pine hover:underline">
+                Text kopieren
+              </button>
+            </div>
+            <pre id="whatsappPreview" class="text-xs bg-stone-50 border border-stone-200 rounded-2xl p-3.5 text-stone-700 whitespace-pre-wrap font-sans leading-relaxed max-h-52 overflow-y-auto"></pre>
+          </div>
+        </div>
+
+        <!-- Rechte Seite: Kundendaten & Absenden (5 Spalten) -->
+        <form id="orderForm" onsubmit="handleWhatsAppOrder(event)" class="lg:col-span-5 space-y-4 bg-cream/70 p-5 rounded-2xl border border-stone-200/80">
+          <h3 class="text-base font-bold text-stone-900">Deine Angaben für die Bestellung</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="firstName" class="block text-xs font-semibold text-stone-700 mb-1">Vorname *</label>
+              <input type="text" id="firstName" required placeholder="z. B. Max"
+                oninput="updateCartUI()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-pine focus:border-pine" />
+            </div>
+            <div>
+              <label for="lastName" class="block text-xs font-semibold text-stone-700 mb-1">Nachname *</label>
+              <input type="text" id="lastName" required placeholder="z. B. Mustermann"
+                oninput="updateCartUI()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-pine focus:border-pine" />
+            </div>
+          </div>
+
+          <div>
+            <label for="address" class="block text-xs font-semibold text-stone-700 mb-1">Adresse (Straße, Nr., PLZ, Ort) *</label>
+            <input type="text" id="address" required placeholder="z. B. Dorfstraße 12, 27628 Heine"
+              oninput="updateCartUI()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-pine focus:border-pine" />
+          </div>
+
+          <div>
+            <label for="paymentMethod" class="block text-xs font-semibold text-stone-700 mb-1">Gewünschte Zahlart *</label>
+            <select id="paymentMethod" required onchange="updateCartUI()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-pine focus:border-pine">
+              <option value="Barzahlung bei Abholung">Barzahlung bei Abholung</option>
+              <option value="PayPal">PayPal</option>
+              <option value="Überweisung / Vorkasse">Überweisung / Vorkasse</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="note" class="block text-xs font-semibold text-stone-700 mb-1">Optionale Anmerkung (z. B. Abholzeit)</label>
+            <input type="text" id="note" placeholder="z. B. Abholung ca. 11:00 Uhr"
+              oninput="updateCartUI()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-pine focus:border-pine" />
+          </div>
+
+          <!-- WhatsApp Empfänger-Auswahl (Nummern aus dem Flyer) -->
+          <div class="pt-1">
+            <label for="whatsappTarget" class="block text-xs font-semibold text-stone-600 mb-1">WhatsApp-Empfänger (Gemüsehütte)</label>
+            <select id="whatsappTarget" onchange="updateCartUI()"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs text-stone-700 focus:outline-none focus:ring-2 focus:ring-pine">
+              <option value="491725622113">WhatsApp Hauptnummer: 0172 5622113</option>
+              <option value="4915736352232">Alternative Nummer: 0157 36352232</option>
+            </select>
+          </div>
+
+          <!-- Haupt-CTA Button -->
+          <button type="submit"
+            class="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.99] text-stone-950 font-extrabold text-base shadow-md transition flex items-center justify-center gap-2.5 cursor-pointer">
+            <!-- WhatsApp SVG -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.331 4.992L2 22l5.176-1.356a9.927 9.927 0 0 0 4.855 1.266h.004c5.515 0 9.969-4.454 9.969-9.969A9.914 9.914 0 0 0 19.085 4.92 9.903 9.903 0 0 0 12.031 2Zm5.814 14.273c-.245.691-1.425 1.321-1.976 1.404-.506.076-1.147.108-1.85-.116-.427-.136-.975-.317-1.677-.62-2.952-1.275-4.88-4.247-5.027-4.443-.147-.196-1.2-1.597-1.2-3.046 0-1.45.759-2.162 1.028-2.456.27-.295.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.589.833 2.037.906 2.184.074.147.123.319.025.515-.098.196-.147.319-.294.491-.147.171-.309.383-.441.515-.147.147-.3.306-.129.6.171.295.761 1.256 1.634 2.035 1.123 1.002 2.07 1.312 2.364 1.459.294.147.466.123.637-.073.172-.196.735-.858.931-1.153.196-.294.392-.245.662-.147.269.098 1.715.809 2.009.956.294.147.49.221.563.343.074.123.074.711-.171 1.402Z"/>
+            </svg>
+            <span>Bestellung per WhatsApp absenden</span>
+          </button>
+
+          <p class="text-[11px] text-center text-stone-500">
+            Öffnet WhatsApp automatisch mit deiner fertigen Bestellliste. Du musst dort nur noch auf „Senden“ tippen.
+          </p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Roter Kontakt-Footer wie im Flyer -->
+  <footer class="max-w-5xl mx-auto px-4 mt-8">
+    <div class="rounded-3xl bg-festiveRed text-white p-5 sm:p-6 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+          📞
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-red-100 font-semibold">Telefonische Rückfragen</p>
+          <a href="tel:015510220245" class="text-lg sm:text-xl font-extrabold hover:underline">0155 10220245</a>
+        </div>
+      </div>
+
+      <div class="h-px w-full sm:h-10 sm:w-px bg-white/20"></div>
+
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+          💬
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-red-100 font-semibold">WhatsApp Bestell-Nummer</p>
+          <a href="https://wa.me/491725622113" target="_blank" rel="noopener" class="text-lg sm:text-xl font-extrabold hover:underline">0172 5622113</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixierte mobile Warenkorb-Leiste unten -->
+  <div id="mobileStickyBar" class="fixed bottom-0 inset-x-0 z-40 bg-stone-900/95 backdrop-blur-md text-white px-4 py-3 border-t border-stone-700 md:hidden transition-transform duration-300 translate-y-full">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+      <div>
+        <p class="text-xs text-stone-300"><span id="stickyCount">0</span> Artikel ausgewählt</p>
+        <p class="text-base font-extrabold text-amber-300" id="stickyTotal">0,00 €</p>
+      </div>
+      <a href="#bestellformular" class="px-5 py-2.5 rounded-xl bg-[#25D366] text-stone-950 font-bold text-sm shadow">
+        Weiter zur Bestellung →
+      </a>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Produktkatalog exakt nach den Angaben des Flyers "Gemüsehütte in Heine"
+     */
+    const PRODUCTS = [
+      // Rubrik 1: Einzelfische (Stückpreise)
+      {
+        id: 'regenbogenforelle',
+        category: 'einzelfische',
+        name: 'Regenbogenforelle',
+        price: 7.00,
+        unitLabel: '7,00 € / Stk.',
+        stepLabel: 'Stk.',
+        stepAmount: 1,
+        description: 'Klassisch goldbraun über Buchenholz geräuchert.'
+      },
+      {
+        id: 'portions-lachsforelle',
+        category: 'einzelfische',
+        name: 'Portions-Lachsforelle',
+        price: 8.00,
+        unitLabel: '8,00 € / Stk.',
+        stepLabel: 'Stk.',
+        stepAmount: 1,
+        description: 'Zartes, saftiges Filet in optimaler Portionsgröße.'
+      },
+      {
+        id: 'pinke-forelle',
+        category: 'einzelfische',
+        name: 'Pinke Forelle',
+        price: 8.00,
+        unitLabel: '8,00 € / Stk.',
+        stepLabel: 'Stk.',
+        stepAmount: 1,
+        description: 'Besondere Spezialität aus dem Räucherofen.'
+      },
+      {
+        id: 'violette-forelle',
+        category: 'einzelfische',
+        name: 'Violette Forelle',
+        price: 8.00,
+        unitLabel: '8,00 € / Stk.',
+        stepLabel: 'Stk.',
+        stepAmount: 1,
+        description: 'Mild-aromatisch geräucherte Rarität.'
+      },
+      {
+        id: 'goldforelle',
+        category: 'einzelfische',
+        name: 'Goldforelle',
+        price: 8.00,
+        unitLabel: '8,00 € / Stk.',
+        stepLabel: 'Stk.',
+        stepAmount: 1,
+        description: 'Feines Fleisch mit mildem Raucharoma.'
+      },
+      // Rubrik 1: Einzelfische (100g-Preise)
+      {
+        id: 'lachsforelle-100g',
+        category: 'einzelfische',
+        name: 'Lachsforelle (abgewogen)',
+        price: 1.90,
+        unitLabel: '1,90 € / 100 g',
+        stepLabel: 'x 100 g',
+        stepAmount: 100,
+        description: 'Preis pro 100 g (Auswahl in 100-g-Schritten).'
+      },
+      {
+        id: 'bachforelle-100g',
+        category: 'einzelfische',
+        name: 'Bachforelle (abgewogen)',
+        price: 2.00,
+        unitLabel: '2,00 € / 100 g',
+        stepLabel: 'x 100 g',
+        stepAmount: 100,
+        description: 'Festes, mageres Fleisch – 2,00 € je 100 g.'
+      },
+      {
+        id: 'saibling-100g',
+        category: 'einzelfische',
+        name: 'Saibling (abgewogen)',
+        price: 2.00,
+        unitLabel: '2,00 € / 100 g',
+        stepLabel: 'x 100 g',
+        stepAmount: 100,
+        description: 'Edler Süßwasserfisch – 2,00 € je 100 g.'
+      },
+
+      // Rubrik 2: Weihnachtstüten
+      {
+        id: 'weihnachtstuete-gross',
+        category: 'weihnachtstueten',
+        name: 'Weihnachtstüte Groß',
+        price: 50.00,
+        unitLabel: '50,00 €',
+        stepLabel: 'Tüte',
+        stepAmount: 1,
+        badge: 'Beliebt als Geschenk',
+        description: '1x Stremellachs, 1x Graved Lachs, 1x Portions-Lachsforelle (oder 2x Regenbogenforelle / 1x Lachsforelle groß) + kleine Überraschung'
+      },
+      {
+        id: 'weihnachtstuete-klein',
+        category: 'weihnachtstueten',
+        name: 'Weihnachtstüte Klein',
+        price: 25.00,
+        unitLabel: '25,00 €',
+        stepLabel: 'Tüte',
+        stepAmount: 1,
+        description: '1x Stremellachs, 1x Graved Lachs, 1x Regenbogenforelle + kleine Überraschung'
+      },
+
+      // Rubrik 3: HIGH PROTEIN · FISCHE & ANGEBOTE
+      {
+        id: 'hp-protein-duo',
+        category: 'highprotein',
+        name: 'Protein-Duo: 2x Portions-Lachsforelle',
+        price: 15.00,
+        unitLabel: '15,00 € (statt 16,00 €)',
+        stepLabel: 'Duo-Pack',
+        stepAmount: 1,
+        badge: '★ SPAR-ANGEBOT',
+        description: 'Doppelte Eiweiß-Power frisch aus dem Rauch – ideal für Sport & Meal-Prep.'
+      },
+      {
+        id: 'hp-fitness-tuete',
+        category: 'highprotein',
+        name: 'High-Protein-Tüte (Stremellachs, Graved Lachs & Forelle)',
+        price: 25.00,
+        unitLabel: '25,00 €',
+        stepLabel: 'Paket',
+        stepAmount: 1,
+        badge: 'MAXIMAL PROTEIN',
+        description: '1x Stremellachs, 1x Graved Lachs, 1x Regenbogenforelle + kleine Überraschung.'
+      },
+      {
+        id: 'hp-saibling-100g',
+        category: 'highprotein',
+        name: 'Saibling – mager & proteinreich',
+        price: 2.00,
+        unitLabel: '2,00 € / 100 g',
+        stepLabel: 'x 100 g',
+        stepAmount: 100,
+        description: 'Besonders fettarm und reich an hochwertigem Eiweiß.'
+      },
+      {
+        id: 'hp-bachforelle-100g',
+        category: 'highprotein',
+        name: 'Bachforelle – leicht & eiweißstark',
+        price: 2.00,
+        unitLabel: '2,00 € / 100 g',
+        stepLabel: 'x 100 g',
+        stepAmount: 100,
+        description: 'Natürlicher Proteinlieferant ohne Kohlenhydrate.'
+      }
+    ];
+
+    // Warenkorb-Status: { [productId]: quantity }
+    const cart = {};
+
+    /**
+     * Formatiert Beträge ins deutsche Währungsformat (z. B. 15,00 €)
+     */
+    function formatEuro(amount) {
+      return amount.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    /**
+     * Formatiert die Mengenanzeige je nach Produkt (Stück vs. Gramm)
+     */
+    function formatQuantityLabel(product, qty) {
+      if (product.stepAmount === 100) {
+        return `${qty * 100} g`;
+      }
+      return `${qty}x`;
+    }
+
+    /**
+     * Rendert alle Produktkarten in ihre jeweilige Spalte
+     */
+    function renderProducts() {
+      const einzelfischeEl = document.getElementById('einzelfische-list');
+      const tuetenEl = document.getElementById('weihnachtstueten-list');
+      const hpEl = document.getElementById('highprotein-list');
+
+      einzelfischeEl.innerHTML = '';
+      tuetenEl.innerHTML = '';
+      hpEl.innerHTML = '';
+
+      PRODUCTS.forEach((product) => {
+        const qty = cart[product.id] || 0;
+
+        if (product.category === 'einzelfische') {
+          einzelfischeEl.innerHTML += `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border ${qty > 0 ? 'border-pine bg-emerald-50/40' : 'border-stone-200/80 bg-cream/40'} transition">
+              <div class="min-w-0">
+                <h3 class="font-bold text-sm text-stone-900 leading-snug">${product.name}</h3>
+                <p class="text-xs font-bold text-festiveRed mt-0.5">${product.unitLabel}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="changeQty('${product.id}', -1)" aria-label="Weniger"
+                  class="w-8 h-8 rounded-xl border border-stone-300 bg-white text-stone-700 font-bold hover:bg-stone-100 active:scale-95 flex items-center justify-center">
+                  −
+                </button>
+                <span class="w-12 text-center text-xs font-extrabold ${qty > 0 ? 'text-pine' : 'text-stone-400'}">
+                  ${qty > 0 ? formatQuantityLabel(product, qty) : '0'}
+                </span>
+                <button type="button" onclick="changeQty('${product.id}', 1)" aria-label="Mehr"
+                  class="w-8 h-8 rounded-xl bg-pine text-white font-bold hover:bg-pineDark active:scale-95 flex items-center justify-center shadow-sm">
+                  +
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (product.category === 'weihnachtstueten') {
+          tuetenEl.innerHTML += `
+            <div class="p-4 rounded-2xl border-2 ${qty > 0 ? 'border-festiveRed bg-red-50/30' : 'border-stone-200/90 bg-cream/40'} transition">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  ${product.badge ? `<span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-100 text-festiveRed mb-1">${product.badge}</span>` : ''}
+                  <h3 class="font-bold text-base text-stone-900">${product.name}</h3>
+                </div>
+                <span class="text-base font-extrabold text-festiveRed shrink-0">${product.unitLabel}</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${product.description}</p>
+              <div class="mt-3 pt-3 border-t border-stone-200/70 flex items-center justify-between">
+                <span class="text-xs font-medium text-stone-500">Anzahl wählen:</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="changeQty('${product.id}', -1)"
+                    class="w-8 h-8 rounded-xl border border-stone-300 bg-white text-stone-700 font-bold hover:bg-stone-100 flex items-center justify-center">
+                    −
+                  </button>
+                  <span class="w-8 text-center text-sm font-extrabold ${qty > 0 ? 'text-festiveRed' : 'text-stone-400'}">
+                    ${qty}
+                  </span>
+                  <button type="button" onclick="changeQty('${product.id}', 1)"
+                    class="w-8 h-8 rounded-xl bg-festiveRed text-white font-bold hover:bg-festiveRedDark flex items-center justify-center shadow-sm">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (product.category === 'highprotein') {
+          hpEl.innerHTML += `
+            <div class="p-3.5 rounded-2xl border ${qty > 0 ? 'border-amber-300 bg-white/15' : 'border-white/15 bg-white/10'} transition">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  ${product.badge ? `<span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-300 text-stone-950 mb-1">${product.badge}</span>` : ''}
+                  <h3 class="font-bold text-sm text-white leading-snug">${product.name}</h3>
+                </div>
+              </div>
+              <p class="text-xs text-emerald-100/85 mt-1 leading-relaxed">${product.description}</p>
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-amber-300">${product.unitLabel}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="changeQty('${product.id}', -1)"
+                    class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center">
+                    −
+                  </button>
+                  <span class="w-11 text-center text-xs font-extrabold ${qty > 0 ? 'text-amber-300' : 'text-white/60'}">
+                    ${qty > 0 ? formatQuantityLabel(product, qty) : '0'}
+                  </span>
+                  <button type="button" onclick="changeQty('${product.id}', 1)"
+                    class="w-8 h-8 rounded-xl bg-amber-300 hover:bg-amber-200 text-stone-950 font-extrabold flex items-center justify-center shadow">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      });
+    }
+
+    /**
+     * Erhöht oder verringert die Menge eines Artikels im Warenkorb
+     */
+    function changeQty(productId, delta) {
+      const current = cart[productId] || 0;
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = next;
+      }
+      renderProducts();
+      updateCartUI();
+    }
+
+    /**
+     * Leert den gesamten Warenkorb
+     */
+    function clearCart() {
+      Object.keys(cart).forEach((key) => delete cart[key]);
+      renderProducts();
+      updateCartUI();
+      showToast('Warenkorb wurde geleert.');
+    }
+
+    /**
+     * Berechnet Summen und baut den formatierten WhatsApp-Bestelltext
+     */
+    function buildOrderData() {
+      const items = [];
+      let total = 0;
+      let totalPositions = 0;
+
+      PRODUCTS.forEach((product) => {
+        const qty = cart[product.id] || 0;
+        if (qty > 0) {
+          const lineTotal = product.price * qty;
+          total += lineTotal;
+          totalPositions += 1;
+          items.push({
+            product,
+            qty,
+            qtyText: formatQuantityLabel(product, qty),
+            lineTotal
+          });
+        }
+      });
+
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const paymentMethod = document.getElementById('paymentMethod').value;
+      const note = document.getElementById('note').value.trim();
+
+      const lines = [
+        '🐟 *RÄUCHERFISCH-VORBESTELLUNG*',
+        'Gemüsehütte in Heine (Abholung: 20.12.26)',
+        '----------------------------------',
+        '*Bestellte Artikel:*'
+      ];
+
+      if (items.length === 0) {
+        lines.push('(Noch keine Artikel ausgewählt)');
+      } else {
+        items.forEach((item) => {
+          lines.push(`• ${item.qtyText} ${item.product.name} – ${formatEuro(item.lineTotal)}`);
+        });
+      }
+
+      lines.push('----------------------------------');
+      lines.push(`*Gesamtsumme: ${formatEuro(total)}*`);
+      lines.push('');
+      lines.push('*Kundendaten:*');
+      lines.push(`Name: ${firstName || '—'} ${lastName || ''}`.trim());
+      lines.push(`Adresse: ${address || '—'}`);
+      lines.push(`Zahlart: ${paymentMethod}`);
+      if (note) {
+        lines.push(`Anmerkung: ${note}`);
+      }
+
+      return {
+        items,
+        total,
+        totalPositions,
+        messageText: lines.join('\n')
+      };
+    }
+
+    /**
+     * Aktualisiert Warenkorb-Anzeige, Zähler und Live-Vorschau
+     */
+    function updateCartUI() {
+      const { items, total, totalPositions, messageText } = buildOrderData();
+
+      const container = document.getElementById('cartItemsContainer');
+      const emptyState = document.getElementById('emptyCartState');
+      const summaryBox = document.getElementById('cartSummaryBox');
+      const previewWrapper = document.getElementById('previewWrapper');
+      const clearBtn = document.getElementById('clearCartBtn');
+      const mobileBar = document.getElementById('mobileStickyBar');
+
+      document.getElementById('navCartCount').textContent = totalPositions;
+      document.getElementById('stickyCount').textContent = totalPositions;
+      document.getElementById('stickyTotal').textContent = formatEuro(total);
+      document.getElementById('cartTotalDisplay').textContent = formatEuro(total);
+      document.getElementById('whatsappPreview').textContent = messageText;
+
+      if (items.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        summaryBox.classList.add('hidden');
+        previewWrapper.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        mobileBar.classList.add('translate-y-full');
+      } else {
+        emptyState.classList.add('hidden');
+        summaryBox.classList.remove('hidden');
+        previewWrapper.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+        mobileBar.classList.remove('translate-y-full');
+
+        container.innerHTML = items.map((item) => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-stone-50 border border-stone-200/80">
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-stone-900 truncate">${item.product.name}</p>
+              <p class="text-xs text-stone-500">${item.qtyText} × ${formatEuro(item.product.price)}</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-sm font-extrabold text-stone-900">${formatEuro(item.lineTotal)}</span>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="changeQty('${item.product.id}', -1)"
+                  class="w-7 h-7 rounded-lg bg-white border border-stone-300 text-xs font-bold hover:bg-stone-100">−</button>
+                <button type="button" onclick="changeQty('${item.product.id}', 1)"
+                  class="w-7 h-7 rounded-lg bg-pine text-white text-xs font-bold hover:bg-pineDark">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    /**
+     * Validiert die Eingaben und öffnet WhatsApp mit der vorausgefüllten Bestellung
+     */
+    function handleWhatsAppOrder(event) {
+      event.preventDefault();
+      const { items, messageText } = buildOrderData();
+
+      if (items.length === 0) {
+        showToast('Bitte wähle zuerst mindestens einen Artikel aus.');
+        document.getElementById('kat-einzelfische').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      const phone = document.getElementById('whatsappTarget').value;
+      const encodedText = encodeURIComponent(messageText);
+      const whatsappUrl = `https://wa.me/${phone}?text=${encodedText}`;
+
+      showToast('WhatsApp wird mit deiner fertigen Bestellung geöffnet …');
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * Kopiert den Bestelltext als Fallback in die Zwischenablage
+     */
+    function copyMessageToClipboard() {
+      const { messageText } = buildOrderData();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = messageText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Bestellliste wurde in die Zwischenablage kopiert!');
+      } catch (err) {
+        showToast('Kopieren fehlgeschlagen – bitte Text manuell markieren.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 4000);
+    }
+
+    function hideToast() {
+      document.getElementById('toast').classList.add('hidden');
+    }
+
+    // Initiales Rendern beim Laden
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
